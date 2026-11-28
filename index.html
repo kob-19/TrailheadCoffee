@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trailhead Trek</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#e8dfca;color:#2e3526;font-family:Georgia,"Times New Roman",serif}.wrap{width:min(94vw,760px);text-align:center;padding:18px}h1{margin:0 0 5px;letter-spacing:2px}.tag{margin:0 0 14px;color:#66704d;font-style:italic}.hud{display:flex;justify-content:space-between;gap:10px;margin:0 auto 8px;max-width:700px;font-weight:bold}canvas{width:100%;max-width:700px;aspect-ratio:7/4;display:block;margin:auto;border:5px solid #514b35;border-radius:12px;background:#a9b58b;box-shadow:0 10px 28px #29271955}button{margin-top:13px;border:0;border-radius:24px;padding:11px 22px;background:#60452e;color:white;font-size:16px;cursor:pointer}button:hover{background:#3e3023}.help{font-size:14px;color:#535844;margin:10px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>TRAILHEAD TREK</h1><p class="tag">Start your adventure. Collect the coffee. Keep moving.</p>
+<div class="hud"><span id="score">Coffee beans: 0</span><span id="lives">Trail energy: 3</span></div>
+<canvas id="game" width="700" height="400" aria-label="A hiking game. Use the arrow keys to move."></canvas>
+<button id="start">Start / Restart Trail</button>
+<p class="help">Use ← → or A / D to hike along the trail. Collect coffee beans and avoid rocks. Reach 10 beans to finish!</p>
+</div>
+<script>
+const canvas=document.getElementById('game'),ctx=canvas.getContext('2d'),scoreEl=document.getElementById('score'),livesEl=document.getElementById('lives'),startBtn=document.getElementById('start');
+let player,items,score,lives,running,frame,keys,message;
+function reset(){player={x:330,y:325,w:42,h:48,speed:5};items=[];score=0;lives=3;frame=0;running=true;keys={};message='Collect 10 coffee beans!';scoreEl.textContent='Coffee beans: 0';livesEl.textContent='Trail energy: 3';requestAnimationFrame(loop)}
+document.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();keys[e.key.toLowerCase()]=true});
+document.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);startBtn.addEventListener('click',reset);
+function polygon(points,color){ctx.fillStyle=color;ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fill()}
+function tree(x,y,s=1){ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.fillStyle='#493c2b';ctx.fillRect(-4,0,8,38);polygon([[0,-62],[-25,-15],[25,-15]],'#344b38');polygon([[0,-43],[-30,4],[30,4]],'#405b40');polygon([[0,-25],[-33,22],[33,22]],'#526a48');ctx.restore()}
+function drawBackground(){
+let sky=ctx.createLinearGradient(0,0,0,230);sky.addColorStop(0,'#9eb9c0');sky.addColorStop(1,'#e4d8b5');ctx.fillStyle=sky;ctx.fillRect(0,0,700,400);
+let sun=ctx.createRadialGradient(545,68,5,545,68,62);sun.addColorStop(0,'#fff5cfaa');sun.addColorStop(1,'#fff5cf00');ctx.fillStyle=sun;ctx.fillRect(475,0,140,140);ctx.fillStyle='#f3dfaa';ctx.beginPath();ctx.arc(545,68,21,0,Math.PI*2);ctx.fill();
+polygon([[0,205],[85,94],[150,159],[245,56],[340,180],[430,82],[535,190],[620,105],[700,188],[700,280],[0,280]],'#879b91');
+polygon([[0,207],[85,94],[116,130],[85,120],[150,159],[245,56],[280,101],[247,88],[340,180],[430,82],[460,122],[431,111],[535,190],[620,105],[651,142],[622,130],[700,188],[700,280],[0,280]],'#d7d8c5');
+polygon([[0,230],[110,160],[205,225],[320,133],[430,228],[555,153],[700,230],[700,330],[0,330]],'#657d62');polygon([[0,255],[105,198],[200,264],[325,174],[445,263],[565,190],[700,255],[700,350],[0,350]],'#496448');
+for(let i=0;i<9;i++){tree(i*28-8,245+(i%3)*12,.72+(i%2)*.12);tree(700-i*27,250+(i%4)*8,.78)}
+let ground=ctx.createLinearGradient(0,215,0,400);ground.addColorStop(0,'#65744d');ground.addColorStop(1,'#4d5639');ctx.fillStyle=ground;ctx.fillRect(0,245,700,155);
+polygon([[278,400],[315,213],[384,213],[500,400]],'#b6a27b');polygon([[292,400],[323,218],[376,218],[475,400]],'#c8b58e');
+ctx.strokeStyle='#8f805f';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(315,220);ctx.bezierCurveTo(290,280,340,320,292,400);ctx.stroke();ctx.beginPath();ctx.moveTo(384,220);ctx.bezierCurveTo(410,280,390,330,500,400);ctx.stroke();
+for(let i=0;i<48;i++){let x=(i*83+31)%700,y=255+(i*47)%140;if(x>285-(y-220)*.18&&x<390+(y-220)*.55)continue;ctx.strokeStyle=i%2?'#a2a16e':'#374d35';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-3,y-7-(i%4));ctx.stroke();if(i%3===0){ctx.fillStyle='#817b62';ctx.beginPath();ctx.ellipse(x+8,y+3,5,2,-.3,0,Math.PI*2);ctx.fill()}}
+let haze=ctx.createLinearGradient(0,150,0,260);haze.addColorStop(0,'#e8e2c955');haze.addColorStop(1,'#e8e2c900');ctx.fillStyle=haze;ctx.fillRect(0,145,700,120)
+}
+function drawPlayer(){let bob=Math.sin(frame*.18)*2,x=player.x,y=player.y+bob;ctx.fillStyle='#25291f55';ctx.beginPath();ctx.ellipse(x+22,y+49,22,7,0,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#34352c';ctx.lineWidth=7;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x+16,y+34);ctx.lineTo(x+13+Math.sin(frame*.2)*3,y+47);ctx.stroke();ctx.beginPath();ctx.moveTo(x+29,y+34);ctx.lineTo(x+32-Math.sin(frame*.2)*3,y+47);ctx.stroke();ctx.fillStyle='#302d25';ctx.fillRect(x+5,y+44,13,6);ctx.fillRect(x+26,y+44,13,6);ctx.fillStyle='#6a4a32';ctx.beginPath();ctx.roundRect(x+8,y+13,29,27,7);ctx.fill();ctx.fillStyle='#a65f3e';ctx.beginPath();ctx.roundRect(x+12,y+13,20,26,5);ctx.fill();ctx.fillStyle='#60432e';ctx.beginPath();ctx.roundRect(x+3,y+17,12,22,5);ctx.fill();ctx.fillStyle='#d2b17a';ctx.fillRect(x+20,y+18,3,18);ctx.fillStyle='#c88f68';ctx.beginPath();ctx.arc(x+22,y+7,10,0,Math.PI*2);ctx.fill();ctx.fillStyle='#4a392a';ctx.beginPath();ctx.arc(x+22,y+3,10,Math.PI,Math.PI*2);ctx.fill();ctx.fillStyle='#9a7045';ctx.beginPath();ctx.ellipse(x+22,y+1,13,4,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#e1c99a';ctx.fillRect(x+10,y+49,12,2);ctx.fillRect(x+26,y+49,12,2)}
+function drawItem(item){ctx.save();ctx.translate(item.x,item.y);if(item.type==='coffee'){ctx.shadowColor='#241b12';ctx.shadowBlur=7;ctx.fillStyle='#6d3e24';ctx.beginPath();ctx.ellipse(0,0,7,11,.45,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle='#d8a56a';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-3,-8);ctx.quadraticCurveTo(5,0,-3,8);ctx.stroke();ctx.strokeStyle='#9b704b';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(0,0,9,13,.45,0,Math.PI*2);ctx.stroke()}else{ctx.shadowColor='#25251f88';ctx.shadowBlur=5;let rock=ctx.createLinearGradient(-10,-10,10,12);rock.addColorStop(0,'#aaa99a');rock.addColorStop(1,'#55594e');ctx.fillStyle=rock;ctx.beginPath();ctx.moveTo(-12,7);ctx.lineTo(-9,-5);ctx.lineTo(-1,-12);ctx.lineTo(10,-7);ctx.lineTo(13,5);ctx.lineTo(5,11);ctx.closePath();ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle='#d0cbbb';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-7,-4);ctx.lineTo(-1,-9);ctx.stroke()}ctx.restore()}
+function end(t){running=false;message=t}
+function loop(){if(!running)return;frame++;drawBackground();if(keys['arrowleft']||keys.a)player.x-=player.speed;if(keys['arrowright']||keys.d)player.x+=player.speed;player.x=Math.max(12,Math.min(646,player.x));if(frame%58===0){let lane=[300,335,370,405,440];items.push({x:lane[Math.floor(Math.random()*lane.length)],y:210,type:Math.random()<.65?'coffee':'rock',speed:2.4+Math.random()*1.6})}items.forEach(item=>item.y+=item.speed);items=items.filter(item=>{let hit=item.x>player.x-2&&item.x<player.x+46&&item.y>player.y+5&&item.y<player.y+54;if(hit){if(item.type==='coffee'){score++;scoreEl.textContent='Coffee beans: '+score}else{lives--;livesEl.textContent='Trail energy: '+lives}return false}return item.y<420});items.forEach(drawItem);drawPlayer();ctx.fillStyle='#f3ead2';ctx.font='bold 18px Georgia';ctx.textAlign='left';ctx.shadowColor='#253021';ctx.shadowBlur=4;ctx.fillText('TRAILHEAD • MOUNTAIN ROUTE',18,28);ctx.shadowBlur=0;if(score>=10)end('Trail complete! You earned your Trailhead Coffee.');else if(lives<=0)end('The trail got tough! Try again.');if(running)requestAnimationFrame(loop);else{ctx.fillStyle='#2b3025cc';ctx.fillRect(65,145,570,105);ctx.fillStyle='#fff7df';ctx.textAlign='center';ctx.font='bold 25px Georgia';ctx.fillText(message,350,190);ctx.font='17px Georgia';ctx.fillText('Press Start / Restart Trail to play again',350,222)}}
+drawBackground();ctx.fillStyle='#35402d';ctx.textAlign='center';ctx.font='bold 25px Georgia';ctx.fillText('Press Start to begin your hike!',350,205);
+</script></body></html>
