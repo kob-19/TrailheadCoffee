@@ -1,0 +1,1397 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Trailhead Coffee brings together coffee, hiking, camping, and outdoor adventure.">
+<title>Trailhead Coffee | Good Coffee. Wild Places.</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --forest: #263f32;
+  --deep: #192c23;
+  --green: #526c4f;
+  --sage: #89977a;
+  --cream: #f6f0e4;
+  --tan: #dfc9a6;
+  --brown: #65452f;
+  --dark: #30291f;
+  --orange: #c47a43;
+  --white: #fffdf8;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--cream);
+  color: var(--dark);
+  font-family: 'DM Sans', sans-serif;
+  line-height: 1.7;
+}
+
+h1,h2,h3 {
+  font-family: 'Playfair Display', serif;
+  line-height: 1.2;
+}
+
+a { color: inherit; }
+
+img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+section {
+  scroll-margin-top: 85px;
+  padding: 90px 8%;
+}
+
+.section-label {
+  color: var(--orange);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-weight: 700;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-size: clamp(32px, 4vw, 48px);
+  color: var(--forest);
+  margin-bottom: 20px;
+}
+
+.section-intro {
+  max-width: 680px;
+  margin-bottom: 38px;
+  color: #655f53;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--orange);
+  color: white;
+  padding: 13px 25px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: 700;
+  border: none;
+  transition: .25s;
+}
+
+.btn:hover {
+  background: var(--brown);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid white;
+  color: white;
+  margin-left: 10px;
+}
+
+.btn-outline:hover {
+  background: white;
+  color: var(--forest);
+}
+
+/* NAVIGATION */
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--forest);
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 13px 6%;
+  box-shadow: 0 3px 15px #0002;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.logo svg {
+  width: 43px;
+  height: 43px;
+}
+
+.logo-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.logo-text small {
+  display: block;
+  font: 9px 'DM Sans', sans-serif;
+  letter-spacing: 3px;
+  text-align: center;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 19px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #f6f0e4;
+  font-size: 12px;
+  font-weight: 600;
+  transition: .2s;
+}
+
+.nav-links a:hover {
+  color: #e7a46e;
+}
+
+.menu-btn {
+  display: none;
+  background: none;
+  color: white;
+  border: none;
+  font-size: 27px;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 650px;
+  display: flex;
+  align-items: center;
+  color: white;
+  padding: 100px 9%;
+  background:
+    linear-gradient(90deg, rgba(17,35,26,.85), rgba(17,35,26,.2)),
+    url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2000&q=85')
+    center/cover;
+}
+
+.hero-content {
+  max-width: 650px;
+}
+
+.hero h1 {
+  font-size: clamp(48px, 7vw, 82px);
+  margin-bottom: 20px;
+}
+
+.hero h1 span {
+  color: #e8b47f;
+}
+
+.hero p {
+  max-width: 510px;
+  font-size: 18px;
+  margin-bottom: 30px;
+}
+
+.hero-tag {
+  letter-spacing: 4px;
+  font-size: 12px;
+  color: #e8c8a0;
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+
+/* STORY */
+
+.story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 65px;
+  align-items: center;
+}
+
+.story-image img {
+  height: 490px;
+  border-radius: 6px;
+}
+
+.story-text p {
+  margin-bottom: 17px;
+  color: #5f594d;
+}
+
+/* EXPERIENCE */
+
+.experience {
+  background: var(--forest);
+  color: white;
+}
+
+.experience .section-title { color: white; }
+.experience .section-intro { color: #d5d6c9; }
+
+.audience-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-bottom: 55px;
+}
+
+.audience-card {
+  background: #ffffff12;
+  border: 1px solid #ffffff25;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.audience-card img {
+  height: 220px;
+}
+
+.audience-card div {
+  padding: 22px;
+}
+
+.audience-card h3 {
+  font-size: 22px;
+  margin-bottom: 9px;
+}
+
+.audience-card p {
+  color: #d7d9cf;
+  font-size: 14px;
+}
+
+/* CHATBOT */
+
+.chat-area {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+  align-items: center;
+}
+
+.chat-info h3 {
+  font-size: 29px;
+  margin-bottom: 15px;
+}
+
+.chat-info p { color: #d7d9cf; }
+
+.chatbox {
+  background: var(--white);
+  border-radius: 9px;
+  color: var(--dark);
+  overflow: hidden;
+  box-shadow: 0 10px 30px #0003;
+}
+
+.chat-header {
+  background: var(--brown);
+  color: white;
+  padding: 18px;
+}
+
+.chat-header small {
+  display: block;
+  color: #e9d7c2;
+}
+
+.chat-messages {
+  padding: 18px;
+  height: 270px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.message {
+  padding: 11px 14px;
+  background: #eae5d9;
+  border-radius: 8px;
+  max-width: 85%;
+  font-size: 13px;
+}
+
+.message.user {
+  background: var(--forest);
+  color: white;
+  align-self: flex-end;
+}
+
+.chat-input {
+  display: flex;
+  padding: 12px;
+  border-top: 1px solid #ddd;
+  gap: 8px;
+}
+
+.chat-input input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  padding: 12px;
+}
+
+.chat-input button {
+  background: var(--forest);
+  color: white;
+  border: none;
+  padding: 10px 17px;
+  border-radius: 5px;
+}
+
+/* FAQ */
+
+.faq {
+  margin-top: 45px;
+}
+
+.faq h3 {
+  margin-bottom: 17px;
+  font-size: 26px;
+}
+
+.faq-item {
+  border-bottom: 1px solid #ffffff35;
+}
+
+.faq-question {
+  background: none;
+  color: white;
+  border: none;
+  padding: 17px 0;
+  width: 100%;
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+}
+
+.faq-answer {
+  display: none;
+  padding: 0 0 18px;
+  color: #d6d8cf;
+  font-size: 14px;
+}
+
+.faq-item.active .faq-answer { display: block; }
+
+/* ETHICS */
+
+.ethics {
+  background: #e9e0ce;
+}
+
+.ethics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.ethics-card {
+  background: var(--white);
+  padding: 28px;
+  border-radius: 6px;
+  border-top: 5px solid var(--green);
+}
+
+.ethics-card .number {
+  font-size: 35px;
+  color: var(--orange);
+  font-family: 'Playfair Display', serif;
+}
+
+.ethics-card h3 {
+  color: var(--forest);
+  margin: 10px 0;
+  font-size: 22px;
+}
+
+.ethics-card p {
+  font-size: 14px;
+  color: #635b50;
+}
+
+/* ABOUT */
+
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 55px;
+  align-items: center;
+}
+
+.about img {
+  height: 460px;
+  border-radius: 6px;
+}
+
+.about p {
+  color: #625b50;
+  margin-bottom: 17px;
+}
+
+/* BRAND IDENTITY */
+
+.brand {
+  background: var(--forest);
+  color: white;
+  text-align: center;
+}
+
+.brand .section-title { color: white; }
+.brand .section-intro {
+  margin: 0 auto 35px;
+  color: #d8dbd1;
+}
+
+.brand-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.gallery-item {
+  overflow: hidden;
+  border-radius: 6px;
+  position: relative;
+  cursor: pointer;
+  background: #fff2;
+}
+
+.gallery-item img {
+  height: 320px;
+  transition: transform .4s;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.04);
+}
+
+.gallery-item p {
+  padding: 13px;
+  background: #192c23;
+  font-weight: 600;
+}
+
+/* ANNOUNCEMENT */
+
+.announcement {
+  background: var(--cream);
+}
+
+.concept-label {
+  display: inline-block;
+  background: #f0dfc7;
+  color: #80512c;
+  padding: 8px 14px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+}
+
+.announcement-layout {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.announcement-layout img {
+  border-radius: 7px;
+  max-height: 390px;
+}
+
+.press-release {
+  background: white;
+  padding: 30px;
+  border-left: 5px solid var(--orange);
+  border-radius: 4px;
+}
+
+.press-release h3 {
+  font-size: 26px;
+  margin-bottom: 14px;
+  color: var(--forest);
+}
+
+.press-release p {
+  margin-bottom: 13px;
+  font-size: 14px;
+  color: #625b50;
+}
+
+/* GAME */
+
+.game {
+  background: #e8decb;
+  text-align: center;
+}
+
+.game .section-intro {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.game-frame {
+  max-width: 950px;
+  margin: 35px auto 0;
+  border: 8px solid var(--forest);
+  border-radius: 9px;
+  overflow: hidden;
+  background: white;
+}
+
+.game-frame iframe {
+  width: 100%;
+  height: 650px;
+  border: 0;
+}
+
+.game-note {
+  margin-top: 15px;
+  font-size: 13px;
+  color: #665d50;
+}
+
+/* GALLERY MODAL */
+
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 2000;
+  inset: 0;
+  background: #000e;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal.show { display: flex; }
+
+.modal img {
+  max-width: 90%;
+  max-height: 85vh;
+  width: auto;
+  border-radius: 5px;
+}
+
+.modal button {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 38px;
+}
+
+/* FOOTER */
+
+footer {
+  background: var(--deep);
+  color: white;
+  text-align: center;
+  padding: 55px 20px;
+}
+
+footer h2 {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+footer p {
+  color: #c5cbbf;
+  font-size: 13px;
+}
+
+footer a {
+  color: #e8b47f;
+  text-decoration: none;
+}
+
+.footer-links {
+  margin: 22px 0;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-size: 13px;
+}
+
+/* MOBILE */
+
+@media(max-width: 950px) {
+  .nav-links { gap: 10px; }
+  .nav-links a { font-size: 10px; }
+}
+
+@media(max-width: 760px) {
+  section { padding: 65px 6%; }
+
+  .menu-btn { display: block; }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 68px;
+    left: 0;
+    width: 100%;
+    background: var(--forest);
+    flex-direction: column;
+    padding: 20px;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .nav-links.open { display: flex; }
+
+  .nav-links a {
+    font-size: 14px;
+    padding: 12px;
+    border-bottom: 1px solid #ffffff20;
+  }
+
+  .story, .about, .chat-area, .announcement-layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .audience-grid, .ethics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .brand-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: 560px;
+    padding: 75px 7%;
+  }
+
+  .hero h1 { font-size: 51px; }
+
+  .story-image img, .about img { height: 330px; }
+
+  .game-frame iframe { height: 580px; }
+
+  .btn-outline { margin: 10px 0 0; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+  <a href="#home" class="logo" aria-label="Trailhead Coffee home">
+    <svg viewBox="0 0 60 60" fill="none" aria-hidden="true">
+      <path d="M4 46L22 17L32 32L40 21L57 46Z" fill="#d9c19b"/>
+      <path d="M17 46L30 28L43 46Z" fill="#89977a"/>
+      <path d="M22 17L27 25L22 23L18 25Z" fill="#fffdf8"/>
+      <path d="M40 21L44 29L40 27L36 30Z" fill="#fffdf8"/>
+      <path d="M5 49H55" stroke="#e8b47f" stroke-width="2"/>
+    </svg>
+    <div class="logo-text">
+      TRAILHEAD
+      <small>COFFEE</small>
+    </div>
+  </a>
+
+  <button class="menu-btn" onclick="toggleMenu()" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+  <div class="nav-links" id="navLinks">
+    <a href="#story">Our Story</a>
+    <a href="#experience">Experience</a>
+    <a href="#ethics">AI Ethics</a>
+    <a href="#about">About</a>
+    <a href="#brand">Brand Identity</a>
+    <a href="#announcements">Announcements</a>
+    <a href="#game">Trailhead Trek</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+
+<header class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-tag">COFFEE • ADVENTURE • THE OUTDOORS</div>
+    <h1>Good Coffee.<br><span>Wild Places.</span></h1>
+    <p>
+      Bringing together the love of coffee and the great outdoors.
+      From early morning hikes to peaceful nights around the campfire,
+      every adventure starts somewhere.
+    </p>
+    <a href="#story" class="btn">Explore Our Story</a>
+    <a href="#game" class="btn btn-outline">Play Trailhead Trek</a>
+  </div>
+</header>
+
+<!-- 1. OUR STORY -->
+
+<section id="story">
+  <div class="story">
+    <div class="story-image">
+      <img
+        src="https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=1000&q=85"
+        alt="Sunlight coming through a forest surrounded by mountains">
+    </div>
+
+    <div class="story-text">
+      <div class="section-label">Where it all begins</div>
+      <h2 class="section-title">Our Story</h2>
+
+      <p>
+        Trailhead Coffee started with something pretty simple:
+        I love coffee, and I love being outside.
+      </p>
+
+      <p>
+        I've always enjoyed getting outdoors, whether that means
+        going for a hike, spending a weekend camping, or just finding
+        a quiet place to sit and enjoy the morning. There's something
+        about being outside that makes a normal cup of coffee feel
+        a little different.
+      </p>
+
+      <p>
+        I wanted to create a brand that brought coffee and the
+        outdoors together in a way that felt natural. It's for hikers,
+        campers, explorers, and coffee lovers who enjoy getting away
+        from the everyday routine.
+      </p>
+
+      <p>
+        The name Trailhead Coffee came from the idea that every
+        adventure has to start somewhere. A trailhead is where you
+        leave the road, grab your gear, and start walking.
+      </p>
+
+      <p>
+        More than anything, Trailhead Coffee is about enjoying the
+        journey. You don't have to be an experienced hiker or a
+        hardcore camper to be part of it.
+      </p>
+
+      <p><strong>Grab your mug, pack your gear, and find your trail.
+      The next adventure starts here.</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- 2. CUSTOMER EXPERIENCE -->
+
+<section class="experience" id="experience">
+  <div class="section-label">Made for every adventure</div>
+  <h2 class="section-title">Customer Experience</h2>
+  <p class="section-intro">
+    Trailhead Coffee is for anyone who enjoys a good cup of coffee
+    and spending time outside. Whether you're exploring new trails
+    or enjoying a quiet morning, there's a place for you here.
+  </p>
+
+  <div class="audience-grid">
+
+    <article class="audience-card">
+      <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=85"
+      alt="College students spending time together outdoors">
+      <div>
+        <h3>College Students</h3>
+        <p>
+          For students balancing busy schedules who enjoy coffee,
+          weekend trips, and getting outside with friends.
+        </p>
+      </div>
+    </article>
+
+    <article class="audience-card">
+      <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=800&q=85"
+      alt="Experienced hikers walking along a mountain trail">
+      <div>
+        <h3>Outdoor Explorers</h3>
+        <p>
+          For experienced hikers, campers, and explorers who enjoy
+          early starts, long trails, and time in nature.
+        </p>
+      </div>
+    </article>
+
+    <article class="audience-card">
+      <img src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=800&q=85"
+      alt="Family campsite surrounded by trees">
+      <div>
+        <h3>Families</h3>
+        <p>
+          For families making memories together through camping,
+          outdoor activities, and simple moments outside.
+        </p>
+      </div>
+    </article>
+
+  </div>
+
+  <!-- CHATBOT -->
+
+  <div class="chat-area">
+    <div class="chat-info">
+      <div class="section-label">Meet your trail companion</div>
+      <h3>Have a Question?</h3>
+      <p>
+        Meet the Trailhead Coffee AI assistant! Ask questions about
+        the brand, outdoor inspiration, or the Trailhead experience.
+      </p>
+      <br>
+      <p>
+        This is a demonstration chatbot. It identifies itself as AI
+        and provides answers based on the information available
+        about Trailhead Coffee.
+      </p>
+    </div>
+
+    <div class="chatbox">
+      <div class="chat-header">
+        <strong>☕ Trailhead Coffee Assistant</strong>
+        <small>AI Assistant • Demonstration</small>
+      </div>
+
+      <div class="chat-messages" id="chatMessages" aria-live="polite">
+        <div class="message">
+          Hey there! Welcome to Trailhead Coffee. ☕ I'm Trailhead's
+          AI assistant, here to help you learn about our coffee,
+          explore our brand, and get ready for your next adventure.
+          What can I help you with?
+        </div>
+      </div>
+
+      <form class="chat-input" id="chatForm">
+        <input id="chatInput" type="text"
+          placeholder="Ask me something..."
+          aria-label="Message the Trailhead AI assistant"
+          required>
+        <button type="submit">Send</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+
+  <div class="faq">
+    <h3>Frequently Asked Questions</h3>
+
+    <div class="faq-item">
+      <button class="faq-question" aria-expanded="false">
+        What makes Trailhead Coffee different?
+        <span>+</span>
+      </button>
+      <div class="faq-answer">
+        Trailhead Coffee brings together great coffee and a love
+        for the outdoors. Whether you're hiking a mountain or
+        enjoying a quiet morning at home, we're here to fuel
+        your next adventure.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" aria-expanded="false">
+        What types of coffee do you offer?
+        <span>+</span>
+      </button>
+      <div class="faq-answer">
+        Explore the Trailhead Coffee concept and its different
+        roast ideas. The brand is designed to appeal to different
+        tastes, from smooth morning coffee to a bold cup before
+        hitting the trail. Specific current inventory is not
+        established on this concept website.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" aria-expanded="false">
+        Where can I buy Trailhead Coffee?
+        <span>+</span>
+      </button>
+      <div class="faq-answer">
+        This website presents a student brand concept. No verified
+        retail locations or purchasing options are currently
+        established. Follow the brand concept for future updates.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" aria-expanded="false">
+        Is Trailhead Coffee only for experienced hikers?
+        <span>+</span>
+      </button>
+      <div class="faq-answer">
+        Not at all! Trailhead Coffee is for hikers, campers,
+        college students, families, travelers, and anyone
+        who enjoys coffee and spending time outside.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" aria-expanded="false">
+        Can I get specific product or business advice?
+        <span>+</span>
+      </button>
+      <div class="faq-answer">
+        I'm an AI assistant and cannot verify individual product
+        claims, medical advice, safety conditions, or business
+        decisions. Please contact a human representative for
+        questions that require confirmation.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. AI ETHICS -->
+
+<section class="ethics" id="ethics">
+  <div class="section-label">Transparency and responsibility</div>
+  <h2 class="section-title">Our AI Ethics Policy</h2>
+  <p class="section-intro">
+    Trailhead Coffee believes AI should be used responsibly.
+    Technology can help with creativity and efficiency, but
+    human judgment must always remain involved.
+  </p>
+
+  <div class="ethics-grid">
+
+    <article class="ethics-card">
+      <div class="number">01</div>
+      <h3>AI Use Policy</h3>
+      <p>
+        AI may be used to assist with marketing ideas, social media
+        captions, and draft images. However, it cannot replace
+        human judgment, review content, make final business
+        decisions, or create false product claims. All
+        AI-generated content must be reviewed and approved
+        by a person before being published.
+      </p>
+    </article>
+
+    <article class="ethics-card">
+      <div class="number">02</div>
+      <h3>Disclosure Practice</h3>
+      <p>
+        Customers will be informed when images or major pieces
+        of content are AI-generated through clear disclosures
+        in captions or descriptions. Transparency helps make
+        sure the audience understands where AI is being used.
+      </p>
+    </article>
+
+    <article class="ethics-card">
+      <div class="number">03</div>
+      <h3>Scaling Clause</h3>
+      <p>
+        As Trailhead Coffee grows, these standards will remain
+        in place and be updated as needed to ensure accountability,
+        honesty, and responsible AI use. New AI tools and uses
+        will be reviewed so that proper oversight remains.
+      </p>
+    </article>
+
+  </div>
+</section>
+
+<!-- 4. ABOUT TRAILHEAD -->
+
+<section id="about">
+  <div class="about">
+    <div>
+      <div class="section-label">The idea behind the brand</div>
+      <h2 class="section-title">About Trailhead Coffee</h2>
+
+      <p>
+        Trailhead Coffee is an outdoor-inspired coffee brand
+        built around two things: coffee and adventure.
+        Its purpose is to connect everyday coffee culture
+        with hiking, camping, travel, and time in nature.
+      </p>
+
+      <p>
+        The brand's visual identity uses mountains, forest
+        landscapes, warm colors, and rustic coffee imagery.
+        These visuals connect with the people who enjoy
+        spending time outside and create a consistent
+        outdoor-inspired atmosphere.
+      </p>
+
+      <p>
+        Throughout the development of Trailhead Coffee,
+        AI tools helped explore logo concepts, promotional
+        graphics, written content, and interactive experiences.
+        The creative direction, brand concept, and final
+        evaluation were guided by the project creator.
+      </p>
+
+      <p>
+        Trailhead Coffee represents more than just a morning
+        cup. It's about slowing down, enjoying the outdoors,
+        and appreciating the journey.
+      </p>
+
+      <a href="#brand" class="btn">Explore the Brand</a>
+    </div>
+
+    <img
+      src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1000&q=85"
+      alt="Sunlight shining through a peaceful green forest">
+  </div>
+</section>
+
+<!-- 5. FIRST LOOK AND BRAND IDENTITY -->
+
+<section class="brand" id="brand">
+  <div class="section-label">The original vision</div>
+  <h2 class="section-title">First Look & Brand Identity</h2>
+  <p class="section-intro">
+    Trailhead Coffee was originally developed as a coffee brand
+    inspired by hiking, camping, and adventure. The first
+    concepts focused on warm colors, mountain landscapes,
+    and a rustic coffee identity.
+  </p>
+
+  <div class="brand-gallery">
+
+    <div class="gallery-item" onclick="openImage(this)">
+      <img
+        src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=85"
+        alt="Mountain landscape representing the original outdoor brand inspiration">
+      <p>Mountain Inspiration</p>
+    </div>
+
+    <div class="gallery-item" onclick="openImage(this)">
+      <img
+        src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1000&q=85"
+        alt="Freshly brewed coffee in a rustic coffee setting">
+      <p>Coffee Culture</p>
+    </div>
+
+    <div class="gallery-item" onclick="openImage(this)">
+      <img
+        src="https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=1000&q=85"
+        alt="Forest and wilderness scenery">
+      <p>Outdoor Adventure</p>
+    </div>
+
+    <div class="gallery-item" onclick="openImage(this)">
+      <img
+        src="https://images.unsplash.com/photo-1504851149312-7a075b496cc7?auto=format&fit=crop&w=1000&q=85"
+        alt="Camping tent in a mountain wilderness setting">
+      <p>Camping Lifestyle</p>
+    </div>
+
+  </div>
+
+  <p style="margin-top:25px;font-size:13px;color:#d5d6c9;">
+    Outdoor reference photography used to represent the original
+    visual direction. These are illustrative images, not the
+    original Assignment 2 AI-generated artwork.
+  </p>
+</section>
+
+<!-- 6. PUBLIC ANNOUNCEMENTS -->
+
+<section class="announcement" id="announcements">
+  <div class="section-label">Brand announcements</div>
+  <h2 class="section-title">Public Announcements</h2>
+
+  <div class="concept-label">
+    FICTIONAL STUDENT PROJECT • NOT A REAL PARTNERSHIP
+  </div>
+
+  <div class="announcement-layout">
+
+    <div class="press-release">
+      <h3>Trailhead Coffee and Bass Pro Shops Unveil Limited-Edition Coffee Collection</h3>
+
+      <p><strong>Fuel Your Next Adventure</strong></p>
+
+      <p><strong>SPRINGFIELD, MO — November 1, 2026</strong></p>
+
+      <p>
+        Trailhead Coffee, the outdoor-inspired coffee brand,
+        and Bass Pro Shops, a leading outdoor retailer, are
+        presented in this fictional class announcement as
+        collaborators on a limited-edition coffee collection.
+      </p>
+
+      <p>
+        The proposed collection features three roast concepts:
+        River Rise, Lake Day, and Tackle Box, each inspired
+        by different outdoor adventures.
+      </p>
+
+      <p>
+        "The outdoors brings people together, and great coffee
+        makes those moments even better," said Jordan Reed,
+        a fictional spokesperson created for this student project.
+      </p>
+
+      <p>
+        The original assignment proposed a November 1, 2026
+        launch at Bass Pro Shops locations and online.
+        This is a fictional announcement and does not represent
+        an actual product launch, partnership, or endorsement.
+      </p>
+
+      <strong>Grab a cup, get outside, and fuel your next adventure.</strong>
+    </div>
+
+    <div>
+      <img
+        src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=1000&q=85"
+        alt="Outdoor campsite beside a forest representing the proposed outdoor coffee campaign">
+      <p style="font-size:12px;color:#786c5e;margin-top:10px;">
+        Illustrative campaign photography. Not an official
+        Bass Pro Shops promotional image.
+      </p>
+    </div>
+
+  </div>
+
+  <div style="margin-top:55px;">
+    <h3 style="font-size:27px;color:var(--forest);margin-bottom:20px;">
+      Campaign Inspiration
+    </h3>
+
+    <div class="brand-gallery">
+      <div class="gallery-item" onclick="openImage(this)">
+        <img src="https://images.unsplash.com/photo-1504851149312-7a075b496cc7?auto=format&fit=crop&w=1000&q=85"
+        alt="Camping by the lake for the proposed outdoor coffee campaign">
+        <p>Built for the Outdoors</p>
+      </div>
+
+      <div class="gallery-item" onclick="openImage(this)">
+        <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1000&q=85"
+        alt="Coffee brewing in a warm rustic setting">
+        <p>Fuel Your Next Adventure</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. TRAILHEAD TREK -->
+
+<section class="game" id="game">
+  <div class="section-label">Your next adventure awaits</div>
+  <h2 class="section-title">Trailhead Trek</h2>
+
+  <p class="section-intro">
+    Take a break and hit the trail! Trailhead Trek is a
+    browser-based hiking game created as part of the
+    Trailhead Coffee project.
+  </p>
+
+  <p>
+    <strong>Your mission:</strong> Collect 10 coffees while
+    avoiding rocks along the trail. Watch your hearts and
+    see if you can complete the adventure!
+  </p>
+
+  <div class="game-frame">
+    <iframe
+      src="https://kob-19.github.io/TrailheadCoffee/"
+      title="Trailhead Trek hiking game"
+      loading="lazy"
+      allow="fullscreen"
+    ></iframe>
+  </div>
+
+  <p class="game-note">
+    If the game does not load inside the frame, use the
+    button below to play it directly.
+  </p>
+
+  <a class="btn" target="_blank" rel="noopener noreferrer"
+     href="https://kob-19.github.io/TrailheadCoffee/">
+     Play Trailhead Trek
+  </a>
+</section>
+
+<!-- IMAGE VIEWER -->
+
+<div class="modal" id="imageModal" role="dialog"
+     aria-modal="true" aria-label="Expanded gallery image"
+     onclick="closeImage()">
+  <button onclick="closeImage()" aria-label="Close image">&times;</button>
+  <img id="modalImage" src="" alt="">
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+  <h2>TRAILHEAD COFFEE</h2>
+  <p>Good Coffee. Wild Places.</p>
+
+  <div class="footer-links">
+    <a href="#story">Our Story</a>
+    <a href="#experience">Experience</a>
+    <a href="#ethics">AI Ethics</a>
+    <a href="#about">About</a>
+    <a href="#brand">Brand Identity</a>
+    <a href="#announcements">Announcements</a>
+    <a href="#game">Trailhead Trek</a>
+  </div>
+
+  <p>
+    An outdoor-inspired coffee brand concept developed
+    as a student project.
+  </p>
+
+  <p style="margin-top:15px;">
+    © 2026 Trailhead Coffee | Student Concept Website
+  </p>
+</footer>
+
+<script>
+
+// MOBILE NAVIGATION
+
+function toggleMenu() {
+  const menu = document.getElementById('navLinks');
+  const button = document.querySelector('.menu-btn');
+  const open = menu.classList.toggle('open');
+  button.setAttribute('aria-expanded', open);
+}
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    document.getElementById('navLinks').classList.remove('open');
+    document.querySelector('.menu-btn').setAttribute('aria-expanded', 'false');
+  });
+});
+
+// FAQ ACCORDION
+
+document.querySelectorAll('.faq-question').forEach(button => {
+  button.addEventListener('click', () => {
+    const item = button.parentElement;
+    const active = item.classList.toggle('active');
+    button.setAttribute('aria-expanded', active);
+    button.querySelector('span').textContent = active ? '−' : '+';
+  });
+});
+
+// GALLERY IMAGE VIEWER
+
+function openImage(element) {
+  const image = element.querySelector('img');
+  document.getElementById('modalImage').src = image.src;
+  document.getElementById('modalImage').alt = image.alt;
+  document.getElementById('imageModal').classList.add('show');
+}
+
+function closeImage() {
+  document.getElementById('imageModal').classList.remove('show');
+}
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') closeImage();
+});
+
+// CHATBOT DEMONSTRATION
+
+const chatForm = document.getElementById('chatForm');
+const chatInput = document.getElementById('chatInput');
+const messages = document.getElementById('chatMessages');
+
+function addMessage(text, type) {
+  const message = document.createElement('div');
+  message.className = 'message ' + type;
+  message.textContent = text;
+  messages.appendChild(message);
+  messages.scrollTop = messages.scrollHeight;
+}
+
+function getBotResponse(question) {
+  const q = question.toLowerCase();
+
+  if (q.includes('different') || q.includes('about')) {
+    return "Trailhead Coffee brings together coffee and a love for the outdoors. It's inspired by hiking, camping, travel, and adventure!";
+  }
+
+  if (q.includes('coffee') || q.includes('roast') || q.includes('blend')) {
+    return "Trailhead Coffee explores different coffee concepts for outdoor enthusiasts. Our announcement concept includes River Rise, Lake Day, and Tackle Box.";
+  }
+
+  if (q.includes('buy') || q.includes('store') || q.includes('where')) {
+    return "This is a student brand concept, so verified purchasing locations are not currently established.";
+  }
+
+  if (q.includes('hike') || q.includes('trail') || q.includes('outdoor')) {
+    return "There's always a new trail to explore! Trailhead Coffee is designed for hikers, campers, explorers, and anyone who enjoys the outdoors.";
+  }
+
+  if (q.includes('game') || q.includes('trek')) {
+    return "Check out Trailhead Trek below! Your goal is to collect 10 coffees while avoiding rocks. Have fun!";
+  }
+
+  if (q.includes('family') || q.includes('student')) {
+    return "Absolutely! Trailhead Coffee is designed for college students, experienced hikers, families, and coffee lovers of all kinds.";
+  }
+
+  if (q.includes('partner') || q.includes('bass pro')) {
+    return "The Bass Pro Shops announcement is a fictional student campaign concept, not a real partnership.";
+  }
+
+  if (q.includes('human') || q.includes('person') || q.includes('contact')) {
+    return "I'm an AI assistant, not a human representative. This demonstration does not have a live customer service team.";
+  }
+
+  return "Thanks for stopping by! I'm Trailhead's AI assistant. I can help explain the brand, coffee concepts, outdoor inspiration, and Trailhead Trek. What would you like to explore?";
+}
+
+chatForm.addEventListener('submit', event => {
+  event.preventDefault();
+
+  const question = chatInput.value.trim();
+  if (!question) return;
+
+  addMessage(question, 'user');
+  chatInput.value = '';
+
+  setTimeout(() => {
+    addMessage(getBotResponse(question), '');
+  }, 350);
+});
+
+</script>
+
+</body>
+</html>
